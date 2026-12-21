@@ -1,32 +1,30 @@
-# Own the resource lifecycle
+# Own resources through cleanup
 
 Use when: allocating, reusing or retiring compute, storage, jobs or services.
 
-**Leave no orphaned resources. Keep only what the next user, job or recovery needs.**
+## Plan
 
-## Plan before allocating
+- Reconcile interrupted runs. Reuse only with isolation. Label persistent resources and children with project, task, owner, purpose, ID/path and retirement condition. Omit secrets.
+- Classify disposable, reusable and persistent resources. Bound storage, lifetime and cost of caches, logs, captures and services. Plan evidence retention.
+- Only for heavy work, check host/device load, power, memory and free space for peak copies, transfers and recovery.
 
-- Reuse idle resources when isolation permits. Reconcile interrupted runs first. For anything that can persist, record project, task, owner, purpose, exact ID or path and retirement condition in existing labels or job records. Include child resources. Never log secrets.
-- Classify each resource as disposable, reusable or persistent. Set size, lifetime and cost limits for caches, logs, captures and cloud services. Decide which evidence must survive and where.
-- Before heavy work, check competing jobs, power, memory pressure and free space on hosts and devices. Reserve room for peak copies, transfers and recovery.
+## Bound work
 
-## Bound execution
+- Budget calls, outputs, retries and delegates together. Reuse valid results. Preview before batches. Diagnose from measured fresh input, cache reads/writes and output when available. Skip routine accounting.
+- Share concurrency across workers, builds and tests. Check port ownership. Add workers only for measured gains without swapping, throttling or contention. Focus checks until inputs stabilize.
+- Register teardown first. Record IDs immediately. Auto-expire disposable remote resources. Cap recording size and time, monitor growth and verify exit. Incomplete measurements are inconclusive.
+- Isolate test databases by worker or run. Prefer temporary storage, migrations and synthetic seeds. Track volumes separately. No production data in local tests.
 
-- Count model calls, tool output, retries and delegated work against the same task budget. Reuse valid results. Preview a representative sample before a costly batch. If measured usage is available, separate fresh input, cache reads, cache writes and output when diagnosing cost. Skip routine accounting.
-- Share one concurrency budget across agents, builds and tests. Verify port ownership. Increase parallelism only when throughput improves without sustained swapping, throttling or contention. Focus checks until inputs stabilize.
-- Register teardown before setup. Capture IDs immediately. Use automatic expiry for disposable remote resources. Bound recordings by time and size, monitor growth and verify exit. Incomplete measurements are inconclusive.
-- Isolate test databases by run or worker. Prefer temporary storage, migrations and synthetic seeds. Track volumes separately from containers. Keep production data out of local tests.
+## Before removal
 
-## Prove recovery before removal
+- Verify authority, ownership, identity, resolved path, users and references. Age, name, detachment or hashes alone cannot establish disposability. Preserve unique inputs and exact tool versions.
+- Unique data requires explicit approval and an encrypted backup in a separate failure domain with verified restore. For compressed replacements verify decompressed bytes and readers.
+- Reserve worktrees for isolation. Before normal removal check locks, staged, unstaged, untracked and ignored files, refs and commit recovery. Never force or broadly prune.
 
-- Verify authority, identity, resolved path, live users and downstream references. A name, age, detached status or matching hash alone proves neither ownership nor disposability. Preserve unique inputs and exact tool versions needed to rebuild.
-- For unique data, require explicit approval and a tested, encrypted backup in a separate failure domain. Verify the actual restore. Before replacing originals with compressed copies, verify the decompressed bytes and dependent readers.
-- Use worktrees only for isolation. Before normal Git removal, check locks, staged, unstaged, untracked and ignored files, retained references and commit recovery. Never force or prune broadly.
+## Every exit, including cancellation and partial setup
 
-## Close every exit path
-
-- On success, failure, cancellation or partial setup, restore settings and release authorized resources in reverse dependency order with native tools. Preserve the original error and report teardown failures. Test interrupted cleanup in reusable automation.
-- Check remaining children and recurring charges. Measure free space before and after on the same volume. Separate logical size, allocated blocks and actual recovery. Avoid double-counting shared layers, clones and nested paths.
-- Record exceptions only, with owner, reason and review date.
+- Restore settings. Release only authorized resources in reverse dependency order with native tools. Preserve original errors. Report cleanup failures. Test interruption.
+- Check children and recurring costs. Only for material storage changes or cleanup, compare free space on the same volume before and after. Distinguish logical, allocated and recovered space. Count shared layers, clones and nested paths once.
+- Log only exceptions with owner, reason and review date.
 
 [Docker volumes](https://docs.docker.com/engine/storage/volumes/) · [Cache limits](https://docs.docker.com/build/cache/garbage-collection/) · [Git worktrees](https://git-scm.com/docs/git-worktree) · [GitHub artifact retention](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts)
