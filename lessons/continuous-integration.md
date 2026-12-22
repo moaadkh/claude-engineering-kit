@@ -20,8 +20,8 @@ Check that mandatory tests are wired into a real gate. For shared limits, config
 
 - Keep PRs small enough to review. Batch related review fixes into one update. Push earlier when collaboration or a hosted-only check genuinely unblocks work.
 - Avoid duplicate push and PR workflows for the same purpose. Cancel superseded PR runs only when safe. Preserve required merge and release evidence.
-- On failure, read the first failing job. Fix a defect locally and push the correction. For a confirmed transient failure, retry only failed or blocked jobs where supported. Investigate recurring flakes. Never rerun blindly for green.
-- Reuse passing evidence only when inputs, coverage and project policy permit. Never bypass a required gate to save minutes.
+- On failure, read the first failing job. Verify fixes with focused tests. Batch corrections before expensive checks. For a confirmed transient failure, retry only failed or blocked jobs where supported. Investigate recurring flakes. Never rerun blindly for green.
+- Focused checks diagnose failures. The final candidate must pass every required gate. Reuse passing evidence only when inputs, coverage and policy permit.
 
 **Track both elapsed time and total billed runner minutes.** Parallel jobs can finish sooner while costing more. Use recent runs to budget for the entire path through merge.
 
