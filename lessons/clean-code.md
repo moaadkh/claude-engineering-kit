@@ -19,7 +19,7 @@ Use when: implementing or refactoring logic, especially shared behavior.
 ## Make failures easy to fix
 
 - Preserve the original error. At the boundary responsible for handling it, record the operation, outcome and a safe correlation ID when useful. Avoid duplicate logs, secrets and personal data.
-- Reproduce the failure, find the first incorrect decision and fix it there. Test observable behavior across affected callers, including the relevant failure case. For limits, check just below, at and just above the boundary in the actual units. Mark simulated dependencies and manual checks explicitly. Turn repeat failures into deterministic tests when feasible.
+- Reproduce the failure. Confirm the cause with evidence before proposing the simplest durable fix at its source. Test behavior and failures across affected callers. Check just below, at and above limits in actual units. Label simulated dependencies and manual checks. Add deterministic tests for repeat failures when feasible.
 
 **Example.** If search, maps and profiles disagree about whether a listing is public, trace all three reads to the visibility rule. Enforce it at the data source and test that a hidden listing stays hidden everywhere.
 
