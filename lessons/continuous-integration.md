@@ -9,7 +9,7 @@ Use when: planning pushes, selecting checks or handling CI failures.
 | Stage | What to verify |
 |---|---|
 | While coding | Run the fastest checks that exercise the change. Reproduce bugs locally before fixing them. |
-| Before pushing | Review the diff, group related fixes and run required local checks on stable inputs. Check which workflows the push and eventual merge will trigger. |
+| Before pushing | Review the final diff and batch fixes before expensive checks whenever possible. Run required local checks on the stable candidate. Check which workflows the push and eventual merge will trigger. |
 | Pull request | Test integration with the target branch. Run fast guards first, then affected tests and their dependents. Widen coverage for shared, high-risk or uncertain changes. |
 | After merge | Verify the actual merged revision under the main branch policy. Investigate failures promptly. |
 | Scheduled or release | Schedule expensive regression coverage where useful. Verify required release checks against the exact candidate. |
@@ -21,7 +21,7 @@ Check that mandatory tests are wired into a real gate. For shared limits, config
 - Keep PRs small enough to review. Batch related review fixes into one update. Push earlier when collaboration or a hosted-only check genuinely unblocks work.
 - Avoid duplicate push and PR workflows for the same purpose. Cancel superseded PR runs only when safe. Preserve required merge and release evidence.
 - On failure, read the first failing job. Verify fixes with focused tests. Batch corrections before expensive checks. For a confirmed transient failure, retry only failed or blocked jobs where supported. Investigate recurring flakes. Never rerun blindly for green.
-- Focused checks diagnose failures. The final candidate must pass every required gate. Reuse passing evidence only when inputs, coverage and policy permit.
+- Focused checks diagnose failures. The final candidate must pass every required gate. Reuse a trusted pass only when policy allows and you can verify equivalent inputs, dependencies, environment and coverage. If unsure, rerun that gate.
 
 **Track both elapsed time and total billed runner minutes.** Parallel jobs can finish sooner while costing more. Use recent runs to budget for the entire path through merge.
 
